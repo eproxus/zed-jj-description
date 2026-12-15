@@ -1,9 +1,11 @@
 [tools]
+actionlint = "latest"
 "conda:clang" = "latest"
 "conda:clang-format" = "latest"
 "conda:clang-tools" = "latest"
 "github:ribru17/ts_query_ls" = "latest"
 markdownlint-cli2 = "latest"
+shellcheck = "latest"
 taplo = "latest"
 tree-sitter = "0.27.3"
 typos = "latest"
@@ -31,6 +33,10 @@ run = "tree-sitter build -o build/jjdescription.so grammar"
 description = "Run parse and highlight tests"
 dir = "grammar"
 run = "tree-sitter test"
+
+[tasks."verify:actions"]
+description = "Lint GitHub Actions workflows"
+run = "actionlint"
 
 [tasks."verify:markdown"]
 description = "Lint Markdown files"
