@@ -1,0 +1,4 @@
+name = "Jujutsu (jj) Description"
+grammar = "jjdescription"
+path_suffixes = ["jjdescription"]
+line_comments = ["JJ: "]

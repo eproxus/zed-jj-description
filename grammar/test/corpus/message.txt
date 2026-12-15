@@ -1,0 +1,16 @@
+================================================================================
+Subject, body and comments
+================================================================================
+feat: foo bar
+
+my long message...
+JJ: This commit contains the following changes:
+JJ:     mise.toml | 2 +-
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (subject)
+  (body)
+  (comment)
+  (comment))

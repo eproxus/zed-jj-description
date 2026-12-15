@@ -1,0 +1,69 @@
+================================================================================
+Diff after ignore-rest
+================================================================================
+feat: foo bar
+
+my long message...
+JJ: This commit contains the following changes:
+JJ:     mise.toml | 2 +-
+JJ:     1 file changed, 1 insertion(+), 1 deletion(-)
+
+JJ: ignore-rest
+diff --git a/mise.toml b/mise.toml
+index 486f7d204a..c725fc4414 100644
+--- a/mise.toml
++++ b/mise.toml
+@@ -9,7 +9,7 @@ shellcheck = "latest"
+ shellcheck = "latest"
+-"ubi:whatsapp/erlang-language-platform" = { version = "latest", exe = "elp" }
++"github:whatsapp/erlang-language-platform" = "latest"
+ 
+
+JJ: Lines starting with "JJ:" (like this one) will be removed.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (subject)
+  (body)
+  (comment)
+  (comment)
+  (comment)
+  (ignored
+    (ignore_rest)
+    (diff)
+    (diff)
+    (diff)
+    (diff)
+    (diff)
+    (diff)
+    (diff)
+    (diff)
+    (diff)
+    (comment)))
+
+================================================================================
+Only comments before ignore-rest
+================================================================================
+JJ: ignore-rest
+diff --git a/a b/a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ignored
+    (ignore_rest)
+    (diff)))
+
+================================================================================
+Any line that starts with the ignore-rest marker ends the message
+================================================================================
+JJ: ignore-rest-suffix
+diff --git a/a b/a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ignored
+    (ignore_rest)
+    (diff)))

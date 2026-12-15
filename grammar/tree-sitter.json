@@ -1,0 +1,18 @@
+{
+  "grammars": [
+    {
+      "name": "jjdescription",
+      "camelcase": "JjDescription",
+      "scope": "text.jjdescription",
+      "path": ".",
+      "file-types": ["jjdescription"],
+      "highlights": "../languages/jjdescription/highlights.scm",
+      "injections": "../languages/jjdescription/injections.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Jujutsu (jj) commit description grammar"
+  }
+}

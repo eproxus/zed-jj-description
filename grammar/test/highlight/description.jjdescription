@@ -1,0 +1,9 @@
+feat: foo bar
+JJ: ^ title
+
+my long message...
+JJ: This commit contains the following changes:
+JJ:   ^ comment
+JJ: ignore-rest
+JJ:   ^ keyword
+diff --git a/mise.toml b/mise.toml
