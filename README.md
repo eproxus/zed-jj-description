@@ -114,14 +114,20 @@ change.
 
 ## Development
 
-The tests require the tree-sitter CLI, for example from
-`npm install -g tree-sitter-cli`. To regenerate the parser and run all tests:
+The tools are managed with [mise](https://mise.jdx.dev). To install them and
+run all tests and linters:
 
 ```sh
-cd grammar
-tree-sitter generate
-tree-sitter test
+mise install
+mise run ci
 ```
+
+The generated parser files in `grammar/src` are checked in, because Zed
+compiles them from the commit in `rev`. After a change to `grammar.js`, run
+`mise run generate`. `mise run ci` fails if these files are out of date, or if
+`rev` is not the last commit that changed the grammar.
+
+`mise tasks` lists the individual tasks.
 
 ## License
 

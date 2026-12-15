@@ -1,7 +1,6 @@
 ; Captures with a specific suffix, such as @number.stat, get the color of
 ; their prefix by default. Each can be recolored through `theme_overrides`
 ; in the Zed settings.
-
 (subject) @title
 
 ; Characters after the 50th in the subject.
@@ -26,7 +25,9 @@
 (insertion_count) @diff.plus.stat
 
 (deletion_count) @diff.minus.stat
+
 ; Diff lines after "JJ: ignore-rest". A background color can be set for
 ; these through `theme_overrides`.
 (added_line) @diff.plus.line
+
 (removed_line) @diff.minus.line

@@ -1,0 +1,92 @@
+[tools]
+"conda:clang" = "latest"
+"conda:clang-format" = "latest"
+"conda:clang-tools" = "latest"
+"github:ribru17/ts_query_ls" = "latest"
+markdownlint-cli2 = "latest"
+taplo = "latest"
+tree-sitter = "0.27.3"
+typos = "latest"
+yamllint = "latest"
+
+[tasks.format]
+description = "Format all code"
+run = [
+  "mise fmt",
+  "taplo fmt",
+  "clang-format -i grammar/src/scanner.c",
+  "ts_query_ls format languages",
+]
+
+[tasks.generate]
+description = "Generate the parser from the grammar"
+dir = "grammar"
+run = "tree-sitter generate"
+
+[tasks.build]
+description = "Build the parser library for query checks"
+run = "tree-sitter build -o build/jjdescription.so grammar"
+
+[tasks.test]
+description = "Run parse and highlight tests"
+dir = "grammar"
+run = "tree-sitter test"
+
+[tasks."verify:markdown"]
+description = "Lint Markdown files"
+run = 'markdownlint-cli2 "**/*.md" "!grammars"'
+
+[tasks."verify:yaml"]
+description = "Lint YAML files"
+run = "yamllint --strict -c .yamllint.yml ."
+
+[tasks."verify:toml"]
+description = "Check TOML formatting and syntax"
+run = ["taplo fmt --check", "taplo lint"]
+
+[tasks."verify:spelling"]
+description = "Check spelling"
+run = "typos"
+
+[tasks."verify:c"]
+description = "Check formatting and lint the external scanner"
+run = [
+  "clang-format --dry-run --Werror grammar/src/scanner.c",
+  'clang-tidy grammar/src/scanner.c --extra-arg=-resource-dir="$(clang -print-resource-dir)" -- -std=c11 -Igrammar/src -Wall -Wextra -Wno-unused-parameter',
+]
+
+[tasks."verify:queries"]
+description = "Check formatting and node names in the queries"
+depends = ["build"]
+run = "ts_query_ls check --format languages"
+
+[tasks."verify:generated"]
+description = "Check that the generated parser files are up to date"
+dir = "grammar"
+run = '''
+out=$(mktemp -d)
+tree-sitter generate -o "$out"
+if ! diff -r -x scanner.c "$out" src; then
+  echo "Generated files are out of date. Run: mise run generate" >&2
+  exit 1
+fi
+'''
+
+[tasks."verify:rev"]
+description = "Check that the grammar rev is the last grammar commit"
+run = '''
+rev=$(taplo get -f extension.toml grammars.jjdescription.rev)
+last=$(git log -1 --format=%H -- grammar ':(exclude)grammar/test')
+if [ "$rev" != "$last" ]; then
+  echo "extension.toml rev is $rev, last grammar commit is $last" >&2
+  exit 1
+fi
+'''
+
+[tasks.verify]
+description = "Run all verification checks"
+depends = ["verify:*"]
+
+[tasks.ci]
+description = "Run all tests and verification checks"
+depends = ["test", "verify"]

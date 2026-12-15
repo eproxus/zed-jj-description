@@ -1,0 +1,14 @@
+---
+# The tree-sitter API requires external linkage and fixed parameters.
+Checks: >-
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  -misc-include-cleaner,
+  -misc-unused-parameters,
+  -misc-use-internal-linkage
+WarningsAsErrors: "*"
+HeaderFilterRegex: scanner\.c

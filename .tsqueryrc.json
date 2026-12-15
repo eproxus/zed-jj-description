@@ -1,0 +1,4 @@
+{
+  "parser_install_directories": ["build"],
+  "language_retrieval_patterns": ["languages/([^/]+)/[^/]+\\.scm$"]
+}
