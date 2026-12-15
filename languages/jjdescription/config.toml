@@ -2,3 +2,4 @@ name = "Jujutsu (jj) Description"
 grammar = "jjdescription"
 path_suffixes = ["jjdescription"]
 line_comments = ["JJ: "]
+soft_wrap = "editor_width"

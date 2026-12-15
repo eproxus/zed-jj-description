@@ -12,6 +12,24 @@ Highlighted elements:
 - The `JJ: ignore-rest` marker.
 - The diff after `JJ: ignore-rest`, highlighted by Zed's Diff language.
 
+Long lines wrap at the editor width.
+
+## Settings
+
+An extension cannot set the line length or wrap guides. To show guides at
+the subject and body limits, add this to the Zed settings:
+
+```json
+{
+  "languages": {
+    "Jujutsu (jj) Description": {
+      "preferred_line_length": 72,
+      "wrap_guides": [50, 72]
+    }
+  }
+}
+```
+
 ## Colors
 
 Each capture gets the color of its prefix by default. For example,
