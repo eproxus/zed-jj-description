@@ -1,11 +1,11 @@
 id = "jj-description"
 name = "Jujutsu (jj) Description"
 description = "Syntax highlighting for Jujutsu (jj) commit descriptions, including the diff after JJ: ignore-rest."
-version = "0.2.0"
+version = "0.3.0"
 schema_version = 1
 authors = ["Adam Lindberg"]
 
 [grammars.jjdescription]
 repository = "https://github.com/eproxus/zed-jj-description"
-rev = "75357b03934c82595269a115e26445844a8507c6"
+rev = "ccd6c6b5cd2bf6d24f64f19b8f5471450992175e"
 path = "grammar"
