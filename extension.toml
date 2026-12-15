@@ -4,6 +4,7 @@ description = "Syntax highlighting for Jujutsu (jj) commit descriptions, includi
 version = "0.3.0"
 schema_version = 1
 authors = ["Adam Lindberg"]
+repository = "https://github.com/eproxus/zed-jj-description"
 
 [grammars.jjdescription]
 repository = "https://github.com/eproxus/zed-jj-description"
