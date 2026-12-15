@@ -27,8 +27,17 @@ JJ: Lines starting with "JJ:" (like this one) will be removed.
   (subject)
   (body)
   (comment)
-  (comment)
-  (comment)
+  (comment
+    (stat_row
+      (path)
+      (count)
+      (added)
+      (removed)))
+  (comment
+    (stat_summary
+      (file_count)
+      (insertion_count)
+      (deletion_count)))
   (ignored
     (ignore_rest)
     (diff)

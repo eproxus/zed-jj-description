@@ -1,0 +1,64 @@
+================================================================================
+Diff stat rows and summary
+================================================================================
+JJ: This commit contains the following changes:
+JJ:     a.txt                                          | 3 ++-
+JJ:     bin.dat                                        | (binary)
+JJ:     {old.txt => renamed.txt}                       | 0
+JJ:     .../nested/directory/with-a-long-file-name.txt | 1 +
+JJ:     2024.txt | 12 --
+JJ:     4 files changed, 3 insertions(+), 1 deletion(-)
+JJ:     1 file changed, 1 insertion(+)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment
+    (stat_row
+      (path)
+      (count)
+      (added)
+      (removed)))
+  (comment
+    (stat_row
+      (path)))
+  (comment
+    (stat_row
+      (path)
+      (count)))
+  (comment
+    (stat_row
+      (path)
+      (count)
+      (added)))
+  (comment
+    (stat_row
+      (path)
+      (count)
+      (removed)))
+  (comment
+    (stat_summary
+      (file_count)
+      (insertion_count)
+      (deletion_count)))
+  (comment
+    (stat_summary
+      (file_count)
+      (insertion_count))))
+
+================================================================================
+Comments that resemble stat lines
+================================================================================
+JJ: 3 things to note
+JJ: a | b
+JJ:
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment
+    (stat_row
+      (path)))
+  (comment))

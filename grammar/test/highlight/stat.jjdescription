@@ -1,0 +1,9 @@
+JJ:     a.txt | 3 ++-
+JJ:     ^ string.special.path
+JJ:             ^ number.stat
+JJ:               ^ diff.plus.stat
+JJ:                 ^ diff.minus.stat
+JJ:     4 files changed, 3 insertions(+), 1 deletion(-)
+JJ:     ^ number.stat
+JJ:                      ^ diff.plus.stat
+JJ:                                       ^ diff.minus.stat

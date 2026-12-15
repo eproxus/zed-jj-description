@@ -13,4 +13,9 @@ JJ:     mise.toml | 2 +-
   (subject)
   (body)
   (comment)
-  (comment))
+  (comment
+    (stat_row
+      (path)
+      (count)
+      (added)
+      (removed))))
