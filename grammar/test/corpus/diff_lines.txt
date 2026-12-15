@@ -1,0 +1,26 @@
+================================================================================
+Added and removed diff lines
+================================================================================
+JJ: ignore-rest
+--- a/a.txt
++++ b/a.txt
+@@ -1,2 +1,2 @@
+ a
+-b
++c
++
+JJ: end
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ignored
+    (ignore_rest)
+    (removed_line)
+    (added_line)
+    (diff)
+    (diff)
+    (removed_line)
+    (added_line)
+    (added_line)
+    (comment)))

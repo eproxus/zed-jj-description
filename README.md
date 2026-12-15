@@ -46,20 +46,29 @@ Each capture gets the color of its prefix by default. For example,
 | `number.stat`             | Line count and number of changed files |
 | `diff.plus.stat`          | `+` bars and number of insertions      |
 | `diff.minus.stat`         | `-` bars and number of deletions       |
+| `diff.plus.line`          | Added line in the diff                 |
+| `diff.minus.line`         | Removed line in the diff               |
 
-Example:
+Example with a background for added and removed lines:
 
 ```json
 {
   "theme_overrides": {
     "One Dark": {
       "syntax": {
-        "string.special.overflow": { "color": "#e5c07bff" }
+        "string.special.overflow": { "color": "#e5c07bff" },
+        "diff.plus.line": { "background_color": "#2b3a2bff" },
+        "diff.minus.line": { "background_color": "#3f2b2dff" }
       }
     }
   }
 }
 ```
+
+Replace `One Dark` with the name of the active theme. For the colors of
+the Zed diff view, use the `created.background` and `deleted.background`
+values of that theme. The background covers the text of the line, not
+the full editor width.
 
 ### Subject length
 

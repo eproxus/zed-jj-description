@@ -26,3 +26,7 @@
 (insertion_count) @diff.plus.stat
 
 (deletion_count) @diff.minus.stat
+; Diff lines after "JJ: ignore-rest". A background color can be set for
+; these through `theme_overrides`.
+(added_line) @diff.plus.line
+(removed_line) @diff.minus.line

@@ -142,6 +142,14 @@
                         "name": "diff"
                       },
                       {
+                        "type": "SYMBOL",
+                        "name": "added_line"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "removed_line"
+                      },
+                      {
                         "type": "SEQ",
                         "members": [
                           {
@@ -448,6 +456,28 @@
         "content": {
           "type": "PATTERN",
           "value": "[^\\n]+\\n?"
+        }
+      }
+    },
+    "added_line": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\+[^\\n]*\\n?"
+        }
+      }
+    },
+    "removed_line": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "PATTERN",
+          "value": "-[^\\n]*\\n?"
         }
       }
     },

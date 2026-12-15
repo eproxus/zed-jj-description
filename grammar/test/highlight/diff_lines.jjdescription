@@ -1,0 +1,5 @@
+JJ: ignore-rest
+-b
+JJ: <- diff.minus.line
++c
+JJ: <- diff.plus.line

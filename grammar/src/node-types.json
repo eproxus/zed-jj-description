@@ -32,6 +32,10 @@
       "required": true,
       "types": [
         {
+          "type": "added_line",
+          "named": true
+        },
+        {
           "type": "comment",
           "named": true
         },
@@ -41,6 +45,10 @@
         },
         {
           "type": "ignore_rest",
+          "named": true
+        },
+        {
+          "type": "removed_line",
           "named": true
         }
       ]
@@ -152,6 +160,10 @@
     "named": true
   },
   {
+    "type": "added_line",
+    "named": true
+  },
+  {
     "type": "count",
     "named": true
   },
@@ -185,6 +197,10 @@
   },
   {
     "type": "removed",
+    "named": true
+  },
+  {
+    "type": "removed_line",
     "named": true
   }
 ]

@@ -54,7 +54,15 @@ module.exports = grammar({
         optional(
           seq(
             $._newline,
-            repeat(choice($.diff, seq($.comment, $._newline), $._newline)),
+            repeat(
+              choice(
+                $.diff,
+                $.added_line,
+                $.removed_line,
+                seq($.comment, $._newline),
+                $._newline,
+              ),
+            ),
             optional($.comment),
           ),
         ),
@@ -117,7 +125,16 @@ module.exports = grammar({
 
     // Includes the newline: the combined Diff injection contains only the
     // ranges of these nodes, so the newlines must be inside them.
+    // Diff lines other than added and removed lines. These are injected
+    // into the Diff language.
     diff: () => token(prec(1, /[^\n]+\n?/)),
+
+    // Lines that start with "+" or "-", including the "+++" and "---" file
+    // headers. These are not injected, because in Zed the innermost capture
+    // replaces the whole style, which would hide a background color.
+    added_line: () => token(prec(2, /\+[^\n]*\n?/)),
+
+    removed_line: () => token(prec(2, /-[^\n]*\n?/)),
 
     _text: () => token(prec(1, /[^\n]+/)),
 
