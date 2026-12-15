@@ -1,23 +1,26 @@
 # Jujutsu (jj) Description for Zed
 
-Syntax highlighting for Jujutsu (jj) commit description files in Zed.
-jj names these files `editor-*.jjdescription`.
+Syntax highlighting for Jujutsu (`jj`) commit description files in Zed
+(named `editor-*.jjdescription`).
+
+![A jj commit description with a diff, highlighted in Zed](docs/screenshot.png)
 
 Highlighted elements:
 
-- The subject (first line of the message). Characters after the 50th are
-  marked.
-- `JJ:` comment lines.
-- The diff stat in comments: paths, counts, and the `+` and `-` bars.
-- The `JJ: ignore-rest` marker.
-- The diff after `JJ: ignore-rest`, highlighted by Zed's Diff language.
+- The subject line is emphasized and any part longer than 50 characters is
+  highlighted.
+- `JJ:` lines are shown as comments and markers are highlighted.
+- The various diff components:
+  - Stats such as paths, counts, and the `+` and `-` bars are colored.
+  - The diff itself is highlighted by Zed's Diff syntax.
 
-Long lines wrap at the editor width.
+Long lines wrap at the editor width by default.
 
 ## Settings
 
-An extension cannot set the line length or wrap guides. To show guides at
-the subject and body limits, add this to the Zed settings:
+Zed extensions cannot set the line length or wrap guides, so this needs to be
+done by the user. To show guides at the subject and body limits, add this to
+your Zed settings (`settings.json`):
 
 ```json
 {
@@ -32,11 +35,9 @@ the subject and body limits, add this to the Zed settings:
 
 ## Colors
 
-Each capture gets the color of its prefix by default. For example,
-`number.stat` gets the color of `number`. Each one can be recolored with
-`theme_overrides` in the Zed settings.
+The following Zed captures are used:
 
-| Capture                   | Element                                |
+| Zed Capture Name          | Jujutsu Element                        |
 | ------------------------- | -------------------------------------- |
 | `title`                   | Subject                                |
 | `string.special.overflow` | Subject characters after the 50th      |
@@ -49,14 +50,18 @@ Each capture gets the color of its prefix by default. For example,
 | `diff.plus.line`          | Added line in the diff                 |
 | `diff.minus.line`         | Removed line in the diff               |
 
-Example with a background for added and removed lines:
+In Zed, captures are colored by their prefix. For example, `number.stat` gets
+the color of `number` if no more specific override exists. Groups can then be
+further recolored with `theme_overrides` in the Zed settings.
+
+Example with a background for added and removed lines based on the One Dark
+theme:
 
 ```json
 {
   "theme_overrides": {
     "One Dark": {
       "syntax": {
-        "string.special.overflow": { "color": "#e5c07bff" },
         "diff.plus.line": { "background_color": "#2b3a2bff" },
         "diff.minus.line": { "background_color": "#3f2b2dff" }
       }
@@ -65,18 +70,17 @@ Example with a background for added and removed lines:
 }
 ```
 
-Replace `One Dark` with the name of the active theme. For the colors of
-the Zed diff view, use the `created.background` and `deleted.background`
-values of that theme. The background covers the text of the line, not
-the full editor width.
+Replace `One Dark` with the name of the active theme, and base colors on that
+theme for greater consistency. To get the same colors as the Zed diff view, use
+the `created.background` and `deleted.background` values of that theme.
 
 ### Subject length
 
-The subject limit of 50 characters is fixed. Zed language extensions
-cannot read settings, so the limit is part of the compiled grammar.
+The subject limit of 50 characters is fixed. The limit is part of the
+tree-sitter grammar, which is compiled and cannot be parameterized in Zed.
 
-To turn off the warning, give `string.special.overflow` the style of
-`title` in the active theme. Example for One Dark:
+To disable the warning highlight, give `string.special.overflow` the same style
+as `title` in the active theme. Example for One Dark:
 
 ```json
 {
@@ -90,26 +94,28 @@ To turn off the warning, give `string.special.overflow` the style of
 }
 ```
 
-If the theme sets a `font_weight` or `font_style` for `title`, add the
-same values.
+If the theme sets a `font_weight` or `font_style` for `title`, add those same
+values too.
 
 ## Install as a dev extension
 
 1. In Zed, run `zed: install dev extension`.
 2. Select this directory.
 
-The grammar is loaded from the repository in `extension.toml`
-(`[grammars.jjdescription]`), at the commit in `rev`. After a grammar
-change, commit it and set `rev` to the new commit.
+The grammar is loaded from the repository specified in `extension.toml` (under
+`[grammars.jjdescription]`), at the commit specified in `rev`. A grammar change
+needs to be committed separately first, and then `rev` needs to be set to the
+new commit for it to take effect.
+
+The repository is set to GitHub, so a grammar commit only builds after it is
+pushed. To try a grammar change before pushing, set `repository` to the local
+checkout, for example `file:///path/to/zed-jj-description`. Do not commit this
+change.
 
 ## Development
 
-The grammar is in `grammar/`. Its external scanner is in
-`grammar/src/scanner.c`. The queries are in `languages/jjdescription/`.
-
-Highlight tests need a tree-sitter configuration with a parser directory
-that contains this grammar, for example a symlink named
-`tree-sitter-jjdescription` that points to `grammar/`.
+The tests require the tree-sitter CLI, for example from
+`npm install -g tree-sitter-cli`. To regenerate the parser and run all tests:
 
 ```sh
 cd grammar
